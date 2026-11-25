@@ -3,7 +3,11 @@ name: Aktualizacja kalendarza WKS Śląsk
 # Kiedy uruchamiać:
 on:
   schedule:
-    - cron: "0 5 * * *"      # codziennie o 05:00 UTC (ok. 6:00/7:00 w PL)
+    - cron: "23 5 * * *"     # codziennie o 05:23 UTC (ok. 6:23 w PL)
+    - cron: "23 10 * * *"    # zapas: gdyby GitHub pominął poranne uruchomienie
+    # Nie o pełnej godzinie, bo wtedy kolejka GitHuba jest najdłuższa i
+    # zdarzenie potrafi przepaść. Dwa razy dziennie nic nie psuje: commit
+    # powstaje tylko wtedy, gdy terminarz faktycznie się zmienił.
   workflow_dispatch: {}        # przycisk "Run workflow" do ręcznego odpalenia
   push:
     branches: [main]
