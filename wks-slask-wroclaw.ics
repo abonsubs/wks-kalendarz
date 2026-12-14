@@ -83,12 +83,13 @@ UID:223509@new-plk
 DTSTAMP:20261114T183000Z
 DTSTART:20261114T183000Z
 DTEND:20261114T203000Z
-SUMMARY:WKS Śląsk Wrocław vs Zastal Zielona Góra
+SUMMARY:WKS Śląsk Wrocław vs ORLEN Zastal Zielona Góra
 LOCATION:WKS Śląsk Wrocław
 DESCRIPTION:Liga: PGE Polska Liga Koszykówki\nRunda: Runda Zasadnicza\nKol
  ejka: 7 kolejka\nSzczegóły meczu: https://plk.pl/mecz/223509/wks-slask-w
- roclaw-vs-zastal-zielona-gora
-URL:https://plk.pl/mecz/223509/wks-slask-wroclaw-vs-zastal-zielona-gora
+ roclaw-vs-orlen-zastal-zielona-gora
+URL:https://plk.pl/mecz/223509/wks-slask-wroclaw-vs-orlen-zastal-zielona-go
+ ra
 END:VEVENT
 BEGIN:VEVENT
 UID:223524@new-plk
@@ -193,12 +194,13 @@ UID:223584@new-plk
 DTSTAMP:20270117T113000Z
 DTSTART:20270117T113000Z
 DTEND:20270117T133000Z
-SUMMARY:Zastal Zielona Góra vs WKS Śląsk Wrocław
-LOCATION:Zastal Zielona Góra
+SUMMARY:ORLEN Zastal Zielona Góra vs WKS Śląsk Wrocław
+LOCATION:ORLEN Zastal Zielona Góra
 DESCRIPTION:Liga: PGE Polska Liga Koszykówki\nRunda: Runda Zasadnicza\nKol
- ejka: 16 kolejka\nSzczegóły meczu: https://plk.pl/mecz/223584/zastal-zie
- lona-gora-vs-wks-slask-wroclaw
-URL:https://plk.pl/mecz/223584/zastal-zielona-gora-vs-wks-slask-wroclaw
+ ejka: 16 kolejka\nSzczegóły meczu: https://plk.pl/mecz/223584/orlen-zast
+ al-zielona-gora-vs-wks-slask-wroclaw
+URL:https://plk.pl/mecz/223584/orlen-zastal-zielona-gora-vs-wks-slask-wrocl
+ aw
 END:VEVENT
 BEGIN:VEVENT
 UID:223594@new-plk
