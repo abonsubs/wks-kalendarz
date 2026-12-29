@@ -3,15 +3,13 @@ name: Aktualizacja kalendarza WKS Śląsk
 # Kiedy uruchamiać:
 on:
   schedule:
-    - cron: "23 5 * * *"     # codziennie o 05:23 UTC (ok. 6:23 w PL)
-    - cron: "23 10 * * *"    # zapas: gdyby GitHub pominął poranne uruchomienie
-    # Nie o pełnej godzinie, bo wtedy kolejka GitHuba jest najdłuższa i
-    # zdarzenie potrafi przepaść. Dwa razy dziennie nic nie psuje: commit
-    # powstaje tylko wtedy, gdy terminarz faktycznie się zmienił.
+    # Co godzinę. Sukces zamyka okno od 05:00 lub 10:00 UTC.
+    - cron: "23 * * * *"
   workflow_dispatch: {}        # przycisk "Run workflow" do ręcznego odpalenia
   push:
     branches: [main]
     paths:
+      - harmonogram.py
       - generate_ics.py
       - .github/workflows/update-calendar.yml
 
@@ -19,27 +17,48 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: wks-kalendarz
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: UTC
     steps:
       - name: Pobierz repozytorium
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Zainstaluj Pythona
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      - name: Sprawdź potrzebę aktualizacji
+        id: termin
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: python3 harmonogram.py due --kind wks --event "$EVENT_NAME"
+
       - name: Wygeneruj kalendarz
+        if: steps.termin.outputs.due == 'true'
         run: python generate_ics.py
 
+      - name: Sprawdź plik kalendarza i zapisz potwierdzenie
+        if: steps.termin.outputs.due == 'true'
+        run: python3 harmonogram.py record --kind wks
+
       - name: Commit, jeśli terminarz się zmienił
+        if: steps.termin.outputs.due == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain '*.ics')" ]; then
-            git add '*.ics'
+          git add wks-slask-wroclaw.ics harmonogram-status.json
+          if ! git diff --cached --quiet; then
             git commit -m "Aktualizacja terminarza ($(date -u +%Y-%m-%d))"
             git push
             echo "Zmieniono terminarz — zapisano nową wersję."

@@ -89,3 +89,18 @@ python3 generate_ics.py
 ```
 
 Nie wymaga żadnych zewnętrznych bibliotek — tylko Pythona 3.
+
+## Ponawianie harmonogramu od 29.12.2026
+
+GitHub sprawdza potrzebę aktualizacji co godzinę, w 23 minucie.
+Pełna praca odbywa się po jednym sukcesie w oknie od 05:00 i od 10:00 UTC.
+Odpowiada to 06:00 i 11:00 zimą oraz 07:00 i 12:00 latem w Polsce.
+Po sukcesie kolejne wywołania w tym samym oknie pomijają pracę, a brak sukcesu
+powoduje ponowienie przy kolejnym zdarzeniu. Ręczne wywołanie zawsze wymusza pracę.
+Są to dodatkowe szanse wykonania, bez gwarancji punktualności infrastruktury GitHuba.
+
+Program `harmonogram.py` zapisuje potwierdzenie dopiero po odczytaniu wyniku.
+Dla Radaru sprawdza raport z bieżącego dnia i listę nowych spraw. Dla WKS sprawdza
+niepusty plik kalendarza, kompletność wydarzeń, unikalne identyfikatory i poprawne
+przedziały czasu. Potwierdzenie zawiera sumę pliku i czas udanej kontroli.
+Testy kontroli: `python3 -m unittest -v test_harmonogram.py`.
