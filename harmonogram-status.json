@@ -1,9 +1,9 @@
 {
-  "slot": "2026-12-30T05:00:00+00:00",
-  "completed_at": "2026-12-30T09:39:15.204744+00:00",
+  "slot": "2026-12-30T10:00:00+00:00",
+  "completed_at": "2026-12-30T21:44:29.207897+00:00",
   "wynik": {
     "mecze": 30,
     "plik": "wks-slask-wroclaw.ics",
-    "sha256": "b702c33b2401ebd45e942e6cc125414347b98c36777f710d5583bed139a5df10"
+    "sha256": "ab3d73ade1196cb926cba4cef1ebc4eb6aa1751ca2ce157edf6ef1c37b92b2de"
   }
 }
